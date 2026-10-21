@@ -1,18 +1,20 @@
 #include "bib.h"
 
 
-int max_seq(FILE *f)
+double max_seq(FILE *f)
 {
-    double current = 0., best = 0.;
-    if (fscanf(f, "%lf", &current) != 1)
+	double a;
+    if (fscanf(f, "%lf", &a) != 1)
     {
         printf("File is empty");
         return 0.;
+
     }
-    while (fscanf(f, "%lf", &current) == 1)
+	double current = a, best = a;
+    while (fscanf(f, "%lf", &a) == 1)
     {
-        count += 1;
-        if (fabs(current - x) < eps) number = count;
+        current = fmax(current + a, a);
+		if (current > best) best = current;
     }
-    return number;
+    return best;
 }

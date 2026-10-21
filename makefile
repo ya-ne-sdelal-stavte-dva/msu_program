@@ -1,8 +1,8 @@
-all: program_2.o last_same_x_func.o
-	gcc program_2.o last_same_x_func.o && rm *.o && ./a.out
+all: program4.o max_seq.o
+	gcc program4.o max_seq.o -lm && rm *.o && ./a.out
 
-program_2.o: program_2.c bib.h
-	gcc -c program_2.c
+program4.o: program4.c bib.h
+	gcc -c program4.c
 
-last_same_x_func.o: last_same_x_func.c bib.h
-	gcc -c last_same_x_func.c
+max_seq.o: max_seq.c bib.h
+	gcc -c max_seq.c

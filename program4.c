@@ -1,20 +1,4 @@
-#include <stdio.h>
-
-double max_seq(FILE *f);
-double max_seq(FILE *f)
-{
-    double current, pre;
-    if (fscanf(f, "%lf", &pre) != 1)
-    {
-        printf("File is empty");
-        return 0.;
-    }
-    while (fscanf(f, "%lf", &current) == 1)
-    {
-        
-    }
-    return sum;
-}
+#include "bib.h"
 
 int main(void)
 {
