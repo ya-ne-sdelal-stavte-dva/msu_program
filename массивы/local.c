@@ -1,76 +1,49 @@
 #include "bib.h"
 
-void local(FILE *f)
+int replace_local_minima(double * a, int n)
 {
-    int len = 0, capacity = 15;
-    double current;
-    double minn;
-    double *arr;
-    double prev;
+    int i = 0;
+    int k = 0;
+    int j, left, right;
 
-    arr = (double *)malloc(capacity * sizeof(double));
-    
-    while (fscanf(f, "%lf", &current) == 1)
-	{
-		if (len == capacity)
-		{
-			capacity *= 2;
-			arr = (double *)realloc(arr, capacity * sizeof(double));
-			
-		}
-		arr[len++] = current;
-	
-	}
-	minn = arr[0];
-	for (int i = 1; i < len; i++)
-	{
-		if (arr[i] < minn) minn = arr[i];
-		
-	}
-	
-	if (arr[0] >= arr[1])
-	{
-		printf("%lf\n", minn);
-	}
-	else
-	{
-		printf("%lf\n", arr[0]);
-	}
-	for (int i = 1; i < len - 1; i++)
-	{
-		if (arr[i] <= arr[i - 1] && arr[i] <= arr[i + 1])
-		{
-			printf("%lf\n", minn);
-		}
-		else
-		{
-			printf("%lf\n", arr[i]);
+    double min = a[0];
 
-		}
-	}
-	if (arr[len - 1] <= arr[len - 2])
-	{
-		printf("%lf\n", minn);
+    for (int i = 1; i < n; i++)
+    {
+        if (a[i] < min) min = a[i];
+    }
 
-	}
-	else
-	{
-		printf("%lf\n", arr[len - 1]);
-	}
-	printf("%d", len);
-	free(arr);
+
+
+    while (i < n)
+    {
+        j = i;
+
+        while (j + 1 < n && fabs(a[j + 1] - a[i]) < 1e-9)
+            j++;
+
+        left = (i == 0 || a[i - 1] > a[i]);
+        right = (j == n - 1 || a[j + 1] > a[j]);
+
+        if (left && right)
+        {
+            a[k] = min;
+            k++;
+        }
+        else
+        {
+            for (int t = i; t <= j; t++)
+            {
+                a[k] = a[t];
+                k++;
+            }
+        }
+
+        i = j + 1;
+    }
+
+    return k;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 

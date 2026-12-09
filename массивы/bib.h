@@ -1,7 +1,10 @@
-#ifndef FUNC
-#define FUNC
+#ifndef BIB_H
+#define BIB_H
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-void local(FILE *f);
+int replace_local_minima(double * a, int n);
+
 #endif
+
